@@ -83,9 +83,9 @@ You should see: `🚀 DadSaidSo Telegram Bot เริ่มทำงานแ�
 **Step 4: Login with Password 🔐**
 For security, the bot requires authentication before use:
 ```
-/login change-me
+/login <your-password>
 ```
-(Or use your custom password from `.env` file)
+(Use the `BOT_PASSWORD` you set in your `.env` file)
 
 After successful login, you can:
 - Generate quotations by typing job details

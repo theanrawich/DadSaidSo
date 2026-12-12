@@ -18,12 +18,14 @@ import dad_printer
 load_dotenv()
 
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
-BOT_PASSWORD = os.getenv("BOT_PASSWORD", "REDACTED")
+BOT_PASSWORD = os.getenv("BOT_PASSWORD")
 OUTPUT_FOLDER = "Output_PDF_Telegram"
 
 # Validate configuration
 if not TELEGRAM_TOKEN:
     raise ValueError("❌ TELEGRAM_TOKEN not found in .env file")
+if not BOT_PASSWORD:
+    raise ValueError("❌ BOT_PASSWORD not found in .env file")
 
 # Initialize bot
 bot = telebot.TeleBot(TELEGRAM_TOKEN)
@@ -62,7 +64,7 @@ def send_login_prompt(chat_id):
         chat_id,
         "🔒 กรุณาล็อกอินก่อนใช้งาน\n\n"
         "พิมพ์: /login [รหัสผ่าน]\n"
-        "ตัวอย่าง: /login change-me"
+        "ตัวอย่าง: /login <รหัสผ่าน>"
     )
 
 
@@ -100,7 +102,7 @@ def command_login(message):
     parts = message.text.split(maxsplit=1)
     
     if len(parts) < 2:
-        bot.reply_to(message, "❌ กรุณาใส่รหัสผ่าน\nตัวอย่าง: /login change-me")
+        bot.reply_to(message, "❌ กรุณาใส่รหัสผ่าน\nตัวอย่าง: /login <รหัสผ่าน>")
         return
     
     user_password = parts[1].strip()
